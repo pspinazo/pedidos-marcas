@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es-PY">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generador de íconos · Pedidos por marca</title>
+<style>
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;color:#1A2B22;background:#F5F7F4}
+  h1{font-size:1.4rem} label{display:block;margin:12px 0 4px;font-weight:600}
+  input{font-size:1rem;padding:10px;border:1px solid #D6DED8;border-radius:10px}
+  .row{display:flex;gap:16px;flex-wrap:wrap;align-items:end}
+  #preview{width:160px;height:160px;border:1px solid #D6DED8;border-radius:16px;background:#fff}
+  button{font-size:1rem;padding:12px 18px;border:0;border-radius:10px;background:#1F7A3A;color:#fff;cursor:pointer;margin-top:16px}
+  ol{line-height:1.6} code{background:#E8F3EC;padding:1px 5px;border-radius:5px}
+</style>
+</head>
+<body>
+<h1>Generador de íconos (escudo Agrofield + inicial de la marca)</h1>
+<ol>
+  <li>Escribí la inicial (1 o 2 letras) y, si querés, cambiá el color del círculo.</li>
+  <li>Tocá <b>Descargar los 7 archivos</b>. El navegador puede pedirte permiso para varias descargas: aceptá.</li>
+  <li>Copiá los 7 archivos a la carpeta <code>icons/</code> de la marca, reemplazando los existentes.</li>
+</ol>
+<div class="row">
+  <div><label for="letra">Inicial</label><input id="letra" maxlength="2" value="D" size="4"></div>
+  <div><label for="color">Color del círculo</label><input id="color" type="color" value="#50AF31"></div>
+  <img id="preview" alt="Vista previa del ícono">
+</div>
+<button id="dl" type="button">Descargar los 7 archivos</button>
+<script>
+const SHIELD = `<g transform="translate(5.1 9.1) scale(0.98)">   <path fill="#50AF31" d="M72 74 C120 56 176 44 256 44 C336 44 392 56 440 74 L440 188 C438 300 368 390 256 456 C144 390 74 300 72 188 Z"/>   <g fill="#FFFFFF">     <path d="M259.0 76.0 C251.7 80.0 245.5 104.7 238.0 118.0 C230.5 131.3 221.7 144.7 214.0 156.0 C206.3 167.3 198.7 175.3 192.0 186.0 C185.3 196.7 178.2 209.3 174.0 220.0 C169.8 230.7 168.2 239.3 167.0 250.0 C165.8 260.7 165.5 272.0 167.0 284.0 C168.5 296.0 171.8 309.3 176.0 322.0 C180.2 334.7 187.0 349.7 192.0 360.0 C197.0 370.3 201.3 377.3 206.0 384.0 C210.7 390.7 218.3 402.7 220.0 400.0 C221.7 397.3 217.8 379.7 216.0 368.0 C214.2 356.3 211.0 343.0 209.0 330.0 C207.0 317.0 204.2 303.0 204.0 290.0 C203.8 277.0 205.3 263.0 208.0 252.0 C210.7 241.0 214.0 234.3 220.0 224.0 C226.0 213.7 235.7 201.3 244.0 190.0 C252.3 178.7 263.2 167.7 270.0 156.0 C276.8 144.3 283.0 130.3 285.0 120.0 C287.0 109.7 286.3 101.3 282.0 94.0 C277.7 86.7 266.3 72.0 259.0 76.0 Z"/>     <path d="M308.0 146.0 C304.5 147.8 302.3 161.0 298.0 168.0 C293.7 175.0 288.0 181.0 282.0 188.0 C276.0 195.0 269.3 203.3 262.0 210.0 C254.7 216.7 244.3 221.3 238.0 228.0 C231.7 234.7 228.0 240.7 224.0 250.0 C220.0 259.3 216.0 272.0 214.0 284.0 C212.0 296.0 211.0 309.3 212.0 322.0 C213.0 334.7 217.3 348.0 220.0 360.0 C222.7 372.0 225.3 393.7 228.0 394.0 C230.7 394.3 235.7 374.0 236.0 362.0 C236.3 350.0 230.0 334.3 230.0 322.0 C230.0 309.7 232.0 298.7 236.0 288.0 C240.0 277.3 245.7 268.0 254.0 258.0 C262.3 248.0 276.2 237.8 286.0 228.0 C295.8 218.2 306.7 207.7 313.0 199.0 C319.3 190.3 323.0 183.0 324.0 176.0 C325.0 169.0 321.7 162.0 319.0 157.0 C316.3 152.0 311.5 144.2 308.0 146.0 Z"/>     <path d="M332.0 214.0 C326.0 213.3 313.0 232.0 302.0 242.0 C291.0 252.0 274.7 262.0 266.0 274.0 C257.3 286.0 253.3 300.0 250.0 314.0 C246.7 328.0 245.7 343.7 246.0 358.0 C246.3 372.3 250.3 386.7 252.0 400.0 C253.7 413.3 253.0 434.7 256.0 438.0 C259.0 441.3 265.0 426.7 270.0 420.0 C275.0 413.3 279.7 407.7 286.0 398.0 C292.3 388.3 301.3 374.7 308.0 362.0 C314.7 349.3 321.3 335.3 326.0 322.0 C330.7 308.7 334.0 294.7 336.0 282.0 C338.0 269.3 338.7 257.3 338.0 246.0 C337.3 234.7 338.0 214.7 332.0 214.0 Z"/>   </g> </g>`;
+const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function svg(letra, color, padded) {
+  let inner = SHIELD + '<circle cx="392" cy="392" r="99.8" fill="#FFFFFF"/><circle cx="392" cy="392" r="86" fill="' + color + '"/>'
+    + '<text x="392" y="392" dy="0.35em" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-weight="700" font-size="'
+    + (letra.length === 1 ? 118 : 84) + '" fill="#FFFFFF">' + esc(letra) + '</text>';
+  if (padded) inner = '<g transform="translate(66.6 66.6) scale(0.74)">' + inner + '</g>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#FFFFFF"/>' + inner + '</svg>';
+}
+const val = () => ({ letra: (document.getElementById('letra').value.trim() || '?').toUpperCase(), color: document.getElementById('color').value });
+function refresh() { const { letra, color } = val(); document.getElementById('preview').src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg(letra, color, false)); }
+function png(svgText, size) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => { const c = document.createElement('canvas'); c.width = c.height = size; c.getContext('2d').drawImage(img, 0, 0, size, size); c.toBlob(resolve, 'image/png'); };
+    img.onerror = reject;
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgText);
+  });
+}
+function bajar(blob, nombre) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+document.getElementById('letra').addEventListener('input', refresh);
+document.getElementById('color').addEventListener('input', refresh);
+document.getElementById('dl').addEventListener('click', async () => {
+  const { letra, color } = val();
+  const normal = svg(letra, color, false), mask = svg(letra, color, true);
+  bajar(new Blob([normal], { type: 'image/svg+xml' }), 'icon.svg');
+  const lista = [[normal, 192, 'icon-192.png'], [normal, 512, 'icon-512.png'], [normal, 180, 'apple-touch-icon.png'],
+    [normal, 32, 'favicon-32.png'], [mask, 192, 'icon-maskable-192.png'], [mask, 512, 'icon-maskable-512.png']];
+  for (const [s, size, nombre] of lista) { bajar(await png(s, size), nombre); await new Promise((r) => setTimeout(r, 300)); }
+});
+refresh();
+</script>
+</body>
+</html>
