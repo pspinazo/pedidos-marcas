@@ -13,7 +13,7 @@ self.MARCA = {
   // Textos que ve el usuario en la pantalla de ingreso.
   nombre: 'Pedidos DOCO',
   subtitulo: 'Agrofield · DOCO',
-    prefijoPedido: 'DOCO',
+  prefijoPedido: 'DOCO',
 
   // URL del Web App de Apps Script del Sheet de ESTA marca (termina en /exec).
   apiUrl: 'https://script.google.com/macros/s/AKfycby3oeWRZwcNzF9SiLpmlnNX2Pdpm3JmTdBWQcW_f1_4yUUSEu2qLIQlWwRzvqm67YTC/exec',
