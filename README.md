@@ -84,6 +84,7 @@ pedidos-marcas/
 3. **`acme/marca.js`:** cambiá
    - `id: 'acme'` (igual al nombre de la carpeta),
    - `nombre`, `subtitulo`,
+   - `prefijoPedido` (ej. `'ACME'` → pedidos `ACME-1027-0001`; solo letras y números),
    - `apiUrl` (la URL `/exec` nueva),
    - `version: '1.0.0'`,
    - `funciones.exhibidores`: `true` si la marca usa exhibidores con stock, `false` si no.
