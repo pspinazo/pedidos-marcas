@@ -25,6 +25,7 @@ pedidos-marcas/
 │   ├── sw.js                  No se edita
 │   ├── icons/                 7 íconos (escudo + inicial)
 │   └── img/                   Fotos de productos (opcional)
+├── apps-script/                Copia de respaldo del Apps Script (backend) — ver LEEME.md
 └── herramientas/
     └── generar-iconos.html    Genera los íconos de una marca nueva desde el navegador
 ```
@@ -80,6 +81,7 @@ pedidos-marcas/
 ## 3. Agregar una marca nueva (ej. "ACME")
 
 1. **Sheet:** repetí los pasos A y B a partir del Sheet de DOCO (o de Expovet) → obtenés la URL `/exec` de ACME.
+   - En el Apps Script de la copia, cambiá `PREFIJO_PEDIDO` (ej. `'ACME'`) y revisá `DIAS_EVENTO`. Ver `apps-script/LEEME.md`.
 2. **Carpeta:** copiá la carpeta `doco/` completa y renombrala `acme/` (minúsculas, sin espacios ni acentos).
 3. **`acme/marca.js`:** cambiá
    - `id: 'acme'` (igual al nombre de la carpeta),

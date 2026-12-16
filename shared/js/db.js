@@ -240,6 +240,24 @@ export async function migrarPrefijoPedidos(prefijo) {
   return n;
 }
 
+/**
+ * Descarta (borra) un pedido de esta tablet, SOLO si sigue con error (nunca uno enviado o pendiente:
+ * podría estar en pleno envío). Lo usa el botón "Descartar pedido" (ej. pedidos de prueba trabados).
+ * @returns {Promise<boolean>} true si se borró
+ */
+export async function descartarPedido(nroPedido) {
+  const db = await openDb();
+  const tx = db.transaction(STORES.PEDIDOS, 'readwrite');
+  const os = tx.objectStore(STORES.PEDIDOS);
+  let borrado = false;
+  const r = os.get(nroPedido);
+  r.onsuccess = () => {
+    if (r.result && r.result.estado === ESTADOS.ERROR) { os.delete(nroPedido); borrado = true; }
+  };
+  await txDone(tx);
+  return borrado;
+}
+
 /** Borra todos los datos (solo se usa al cerrar sesión sin pendientes). */
 export async function clearAll() {
   const db = await openDb();

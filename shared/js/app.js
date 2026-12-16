@@ -1578,6 +1578,19 @@ async function renderPedidos() {
     renderPedidos();
   });
   $('#orders').addEventListener('click', async (e) => {
+    // Descartar: solo pedidos con error (ej. una prueba trabada); pide confirmación y no se puede deshacer.
+    const d = e.target.closest('[data-descartar]');
+    if (d) {
+      const nro = d.dataset.descartar;
+      const ok = await confirmDialog('¿Descartar el pedido?',
+        `El pedido ${nro} se borrará de esta tablet y NO se enviará. Usalo solo para pedidos de prueba o cargados por error. No se puede deshacer.`,
+        'Sí, descartar', 'danger');
+      if (!ok) return;
+      const borrado = await db.descartarPedido(nro);
+      toast(borrado ? `Pedido ${nro} descartado.` : 'No se pudo descartar: el pedido ya no tiene error.', borrado ? 'ok' : 'warn');
+      renderPedidos();
+      return;
+    }
     const b = e.target.closest('[data-retry]');
     if (!b) return;
     if (state.authExpired) { reloginFlow(); return; }
@@ -1618,7 +1631,10 @@ function pedidoItem(p, open) {
       </table></div>
       <p><strong>Sucursal:</strong> ${escapeHtml(p.sucursal || SUCURSAL_DEFECTO)}</p>
       ${p.observaciones ? `<p><strong>Observaciones:</strong> ${escapeHtml(p.observaciones)}</p>` : ''}
-      ${p.estado !== 'enviado' ? `<button type="button" class="btn btn--primary" data-retry="${escapeHtml(p.nroPedido)}">Reintentar envío</button>` : ''}
+      ${p.estado !== 'enviado' ? `<div class="order-item__actions">
+        <button type="button" class="btn btn--primary" data-retry="${escapeHtml(p.nroPedido)}">Reintentar envío</button>
+        ${p.estado === 'error' ? `<button type="button" class="btn btn--danger-text" data-descartar="${escapeHtml(p.nroPedido)}">Descartar pedido</button>` : ''}
+      </div>` : ''}
     </div>
   </details>`;
 }
