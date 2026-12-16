@@ -1182,7 +1182,7 @@ function productRow(p) {
   return `<li class="product ${qty ? 'is-in-cart' : ''}${p.esCombo ? ' product--combo' : ''}${img ? ' product--img' : ''}" data-row="${escapeHtml(p.sku)}">
     ${img ? `<button type="button" class="product__thumb" data-img="${escapeHtml(p.sku)}" aria-label="Ver imagen de ${escapeHtml(p.descripcion)}"><img src="${img}" alt="" loading="lazy" width="72" height="72" onerror="this.parentNode.classList.add('is-broken')"></button>` : ''}
     <div class="product__info">
-      <span class="product__name">${comboBadge(p)}${precioEspecial(p) !== null ? '<span class="badge-expo">★ PRECIO EXPO</span> ' : ''}${escapeHtml(p.descripcion)}</span>
+      <span class="product__name">${comboBadge(p)}${precioEspecial(p) !== null ? '<span class="badge-expo">★ PRECIO ESPECIAL</span> ' : ''}${escapeHtml(p.descripcion)}</span>
       ${p.esCombo ? `<span class="product__combo">${escapeHtml(comboContents(p))}</span>` : ''}
       <span class="product__meta">${escapeHtml(p.marca)} · SKU <span class="mono">${escapeHtml(p.sku)}</span>${p.codBarra ? ` · <span class="mono">${escapeHtml(p.codBarra)}</span>` : ''}</span>
       <span class="product__price">${priceHtml(p, qty)}${qty ? ` <span class="product__subtotal">· Subtotal ${escapeHtml(formatGs(unitPrice(p, qty) * qty))}</span>` : ''}</span>
