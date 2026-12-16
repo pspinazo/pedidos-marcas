@@ -1685,6 +1685,9 @@ async function init() {
       api.setToken(session.token);
       const exp = tokenExpMs(session.token);
       if (exp && exp < Date.now()) state.authExpired = true;
+      // Pedidos sin enviar con otro prefijo (ej. EXPO- de antes de configurar la marca) → prefijo actual.
+      const renumerados = await db.migrarPrefijoPedidos(MARCA.prefijoPedido);
+      if (renumerados) toast(`${renumerados} pedido(s) sin enviar pasaron al formato ${MARCA.prefijoPedido}-… y se reenviarán.`, 'ok', 6000);
       await loadMasterData();
       applySessionToHeader();
       startBackgroundTasks();

@@ -209,6 +209,37 @@ export async function renumberPedido(nroViejo, serverCorrelativo = 0) {
   return nuevo;
 }
 
+/**
+ * Pedidos sin enviar (pendientes o con error) cuyo número tiene OTRO prefijo que el de la marca
+ * (ej. EXPO-416-0001 cargado antes de configurar DOCO): se pasan al prefijo actual conservando el
+ * resto del número (DOCO-416-0001) y quedan pendientes para reenviarse. Los enviados no se tocan.
+ * @returns {Promise<number>} cantidad de pedidos renumerados
+ */
+export async function migrarPrefijoPedidos(prefijo) {
+  const db = await openDb();
+  const tx = db.transaction(STORES.PEDIDOS, 'readwrite');
+  const pedidos = tx.objectStore(STORES.PEDIDOS);
+  let n = 0;
+  const req = pedidos.getAll();
+  req.onsuccess = () => {
+    for (const p of req.result) {
+      if (p.estado === ESTADOS.ENVIADO) continue;
+      const nro = String(p.nroPedido);
+      if (nro.toUpperCase().startsWith(`${prefijo}-`)) continue;
+      const nuevo = nro.replace(/^[^-]+-/, `${prefijo}-`);
+      if (nuevo === nro) continue;
+      pedidos.delete(nro);
+      pedidos.put({
+        ...p, nroPedido: nuevo, estado: ESTADOS.PENDIENTE,
+        mensaje: `Renumerado: ${nro} → ${nuevo}`,
+      });
+      n++;
+    }
+  };
+  await txDone(tx);
+  return n;
+}
+
 /** Borra todos los datos (solo se usa al cerrar sesión sin pendientes). */
 export async function clearAll() {
   const db = await openDb();
