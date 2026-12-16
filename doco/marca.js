@@ -13,12 +13,13 @@ self.MARCA = {
   // Textos que ve el usuario en la pantalla de ingreso.
   nombre: 'Pedidos DOCO',
   subtitulo: 'Agrofield · DOCO',
+    prefijoPedido: 'DOCO',
 
   // URL del Web App de Apps Script del Sheet de ESTA marca (termina en /exec).
   apiUrl: 'https://script.google.com/macros/s/AKfycby3oeWRZwcNzF9SiLpmlnNX2Pdpm3JmTdBWQcW_f1_4yUUSEu2qLIQlWwRzvqm67YTC/exec',
 
   // Versión de la marca: subila (1.0.0 → 1.0.1) cada vez que cambies algo en esta carpeta.
-  version: '1.0.0',
+  version: '1.0.1',
 
   // Sucursales donde se registra el pedido (el servidor valida la misma lista).
   sucursales: ['90', '01'],
