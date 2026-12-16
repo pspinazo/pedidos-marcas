@@ -14,6 +14,8 @@ export const MARCA = Object.freeze({
   id: M.id,
   nombre: M.nombre || 'Pedidos',
   subtitulo: M.subtitulo || 'Agrofield',
+  // Prefijo del número de pedido (ej. DOCO-1027-0001). Si marca.js no lo define, sale del id en mayúsculas.
+  prefijoPedido: String(M.prefijoPedido || M.id).toUpperCase().replace(/[^A-Z0-9]/g, ''),
 });
 
 /** Funciones opcionales por marca. Combos, escalas y bonificaciones dependen solo de lo cargado en el Sheet. */

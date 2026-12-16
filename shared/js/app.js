@@ -27,6 +27,9 @@ const MAX_RESULTS = 50;               // tope de resultados renderizados en bús
 const MAX_QTY = 100000;               // igual que la validación del servidor
 const SEARCH_DEBOUNCE_MS = 180;
 const DRAFT_KEY = 'draft';
+// Prefijo del número de pedido. Respaldo por si config.js es de una versión vieja sin prefijoPedido
+// (sin esto saldría "undefined-…" y el servidor rechazaría el pedido).
+const PREFIJO_PEDIDO = String(MARCA.prefijoPedido || MARCA.id || 'PED').toUpperCase().replace(/[^A-Z0-9]/g, '') || 'PED';
 const IMG_CACHE = `${MARCA.id}-img`; // mismo nombre que en shared/sw-core.js: imágenes de productos (persisten entre versiones)
 const CATALOG_MAX_AGE_MS = 10 * 60 * 1000; // al abrir la app, refrescar catálogo si es más viejo que esto
 
@@ -1456,7 +1459,7 @@ async function confirmOrder() {
     const cliente = state.draft.cliente;
     const observaciones = (state.draft.observaciones || '').trim().slice(0, 500);
     const pedido = await db.savePedidoConCorrelativo((n) => ({
-      nroPedido: `${MARCA.prefijoPedido}-${user.id}-${pad(n, 4)}`,
+      nroPedido: `${PREFIJO_PEDIDO}-${user.id}-${pad(n, 4)}`,
       correlativo: n,
       idVendedor: user.id,
       fechaHora: now,
@@ -1686,8 +1689,8 @@ async function init() {
       const exp = tokenExpMs(session.token);
       if (exp && exp < Date.now()) state.authExpired = true;
       // Pedidos sin enviar con otro prefijo (ej. EXPO- de antes de configurar la marca) → prefijo actual.
-      const renumerados = await db.migrarPrefijoPedidos(MARCA.prefijoPedido);
-      if (renumerados) toast(`${renumerados} pedido(s) sin enviar pasaron al formato ${MARCA.prefijoPedido}-… y se reenviarán.`, 'ok', 6000);
+      const renumerados = await db.migrarPrefijoPedidos(PREFIJO_PEDIDO);
+      if (renumerados) toast(`${renumerados} pedido(s) sin enviar pasaron al formato ${PREFIJO_PEDIDO}-… y se reenviarán.`, 'ok', 6000);
       await loadMasterData();
       applySessionToHeader();
       startBackgroundTasks();
