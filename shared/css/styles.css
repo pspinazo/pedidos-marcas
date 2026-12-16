@@ -337,6 +337,11 @@ code { font-family: var(--mono); font-size: .9em; }
   display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .03em; vertical-align: 2px;
   padding: 2px 7px; border-radius: 6px; background: #FFE08A; color: #6B4A00;
 }
+/* Productos destacados (columna Destacado del Sheet) */
+.badge-dest {
+  display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .03em; vertical-align: 2px;
+  padding: 2px 7px; border-radius: 6px; background: #FAD4CF; color: #8E2318;
+}
 /* Exhibidores sin cargo */
 .badge-exh {
   display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .03em; vertical-align: 2px;

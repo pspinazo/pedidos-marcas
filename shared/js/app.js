@@ -229,7 +229,9 @@ async function loadMasterData() {
   ]);
   state.productos = productos
     .map((p) => ({ ...p, _idx: normalizeText(`${p.sku} ${p.codBarra} ${p.marca} ${p.descripcion} ${comboSearchText(p)}`) }))
-    .sort((a, b) => String(a.descripcion).localeCompare(String(b.descripcion), 'es'));
+    // Destacados primero (columna Destacado del Sheet); dentro de cada grupo, por descripción A-Z.
+    .sort((a, b) => (Number(!!b.destacado) - Number(!!a.destacado))
+      || String(a.descripcion).localeCompare(String(b.descripcion), 'es'));
   state.productosBySku = new Map(state.productos.map((p) => [String(p.sku), p]));
   state.exhDisp = null; // el catálogo recién cargado trae los disponibles actualizados
   state.clientes = clientes
@@ -267,6 +269,12 @@ function comboBadge(p) {
   return p && p.esCombo ? '<span class="badge-combo">COMBO</span> ' : '';
 }
 
+/** true para los valores que se usan en el Sheet para marcar "sí": Sí, SI, X, 1, TRUE (o true booleano). */
+function esSi(v) {
+  if (v === true) return true;
+  return ['si', 'sí', 'x', '1', 'true', 'verdadero'].includes(String(v ?? '').trim().toLowerCase());
+}
+
 /** Normaliza un producto de la API para IndexedDB (conserva campos nuevos como esCombo/componentes). */
 function toStoredProducto(p) {
   return {
@@ -274,6 +282,7 @@ function toStoredProducto(p) {
     sku: String(p.sku), codBarra: String(p.codBarra ?? ''), marca: p.marca ?? '',
     descripcion: p.descripcion ?? '', precio: Number(p.precio) || 0,
     esCombo: !!p.esCombo,
+    destacado: esSi(p.destacado),
     componentes: Array.isArray(p.componentes)
       ? p.componentes.map((c) => ({
         sku: String(c.sku), descripcion: c.descripcion ?? '', cantidad: Number(c.cantidad) || 0, precio: Number(c.precio) || 0,
@@ -311,7 +320,7 @@ function imageUrl(p) {
   return p && p.imagen ? `./img/${encodeURIComponent(p.imagen)}` : '';
 }
 
-/** Precio especial de la Expo (tramo con mínimo 1) si existe y es menor que la lista. */
+/** Precio especial (tramo con mínimo 1) si existe y es menor que la lista. */
 function precioEspecial(p) {
   const t = (p.escalas || []).find((x) => x.min === 1);
   return t && t.precio < p.precio ? t.precio : null;
@@ -1182,7 +1191,7 @@ function productRow(p) {
   return `<li class="product ${qty ? 'is-in-cart' : ''}${p.esCombo ? ' product--combo' : ''}${img ? ' product--img' : ''}" data-row="${escapeHtml(p.sku)}">
     ${img ? `<button type="button" class="product__thumb" data-img="${escapeHtml(p.sku)}" aria-label="Ver imagen de ${escapeHtml(p.descripcion)}"><img src="${img}" alt="" loading="lazy" width="72" height="72" onerror="this.parentNode.classList.add('is-broken')"></button>` : ''}
     <div class="product__info">
-      <span class="product__name">${comboBadge(p)}${precioEspecial(p) !== null ? '<span class="badge-expo">★ PRECIO ESPECIAL</span> ' : ''}${escapeHtml(p.descripcion)}</span>
+      <span class="product__name">${p.destacado ? '<span class="badge-dest">🔥 DESTACADO</span> ' : ''}${comboBadge(p)}${precioEspecial(p) !== null ? '<span class="badge-expo">★ PRECIO ESPECIAL</span> ' : ''}${escapeHtml(p.descripcion)}</span>
       ${p.esCombo ? `<span class="product__combo">${escapeHtml(comboContents(p))}</span>` : ''}
       <span class="product__meta">${escapeHtml(p.marca)} · SKU <span class="mono">${escapeHtml(p.sku)}</span>${p.codBarra ? ` · <span class="mono">${escapeHtml(p.codBarra)}</span>` : ''}</span>
       <span class="product__price">${priceHtml(p, qty)}${qty ? ` <span class="product__subtotal">· Subtotal ${escapeHtml(formatGs(unitPrice(p, qty) * qty))}</span>` : ''}</span>
@@ -1447,7 +1456,7 @@ async function confirmOrder() {
     const cliente = state.draft.cliente;
     const observaciones = (state.draft.observaciones || '').trim().slice(0, 500);
     const pedido = await db.savePedidoConCorrelativo((n) => ({
-      nroPedido: `EXPO-${user.id}-${pad(n, 4)}`,
+      nroPedido: `${MARCA.prefijoPedido}-${user.id}-${pad(n, 4)}`,
       correlativo: n,
       idVendedor: user.id,
       fechaHora: now,
